@@ -1,0 +1,129 @@
+---
+import { siteConfig } from '../config/site';
+import { legalConfig } from '../config/legal';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = siteConfig.title,
+  description = siteConfig.description,
+  path = '',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(path, siteConfig.url).href;
+const ogImage = new URL('/og-image.jpg', siteConfig.url).href;
+
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      email: siteConfig.email,
+      description: siteConfig.description,
+      sameAs: [siteConfig.social.telegram, siteConfig.social.instagram, siteConfig.social.youtube].filter(Boolean),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      description: siteConfig.description,
+      publisher: { '@id': `${siteConfig.url}/#organization` },
+      inLanguage: 'ru-RU',
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteConfig.url}/#service`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+      priceRange: '₽₽',
+      areaServed: 'RU',
+      serviceType: ['Нейро-анимация', 'Мультфильмы Pixar-стиля', 'ИИ-видео', 'Липсинк'],
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Базовый тест — Reels',
+          price: '3500',
+          priceCurrency: 'RUB',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Пак 30 Reels',
+          price: '94500',
+          priceCurrency: 'RUB',
+        },
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={siteConfig.locale} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>
+
+<style>
+  .form-status {
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 12px;
+  }
+  .form-status--ok {
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--green);
+  }
+  .form-status--info {
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--blue);
+  }
+</style>

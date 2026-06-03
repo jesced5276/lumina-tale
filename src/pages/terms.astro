@@ -1,0 +1,50 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legalConfig } from '../config/legal';
+
+const title = 'Пользовательское соглашение — Lumina Tale';
+---
+
+<BaseLayout title={title} description="Пользовательское соглашение Lumina Tale" path="/terms">
+  <header class="nav scrolled">
+    <div class="nav-inner">
+      <a href="/" class="logo">LUMINA TALE</a>
+      <a href="/#contact" class="nav-search">Написать</a>
+    </div>
+  </header>
+  <main class="legal-content">
+    <h1>Пользовательское соглашение</h1>
+    <p class="legal-updated">Редакция от 2 июня 2026 г.</p>
+
+    <section>
+      <h2>1. Предмет</h2>
+      <p>
+        Соглашение регулирует использование сайта {legalConfig.siteUrl},
+        принадлежащего {legalConfig.operatorName} (далее — Исполнитель).
+      </p>
+      <p>
+        Информация о тарифах на Сайте не является публичной офертой в смысле ст. 437 ГК РФ.
+        Договор на оказание услуг заключается отдельно после согласования сметы.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Персональные данные</h2>
+      <p>
+        Отправляя заявку, вы подтверждаете, что ознакомились с
+        <a href="/privacy">Политикой обработки персональных данных</a> и даёте согласие
+        на обработку указанных вами данных.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Контакты</h2>
+      <p>
+        {legalConfig.operatorEmail} · Telegram: {legalConfig.operatorTelegram}
+      </p>
+    </section>
+
+    <p class="legal-back"><a href="/">← На главную</a></p>
+  </main>
+</BaseLayout>

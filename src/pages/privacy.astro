@@ -1,0 +1,72 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legalConfig } from '../config/legal';
+
+const title = 'Политика обработки персональных данных — Lumina Tale';
+---
+
+<BaseLayout title={title} description="Политика обработки персональных данных Lumina Tale" path="/privacy">
+  <header class="nav scrolled">
+    <div class="nav-inner">
+      <a href="/" class="logo">LUMINA TALE</a>
+      <a href="/#contact" class="nav-search">Написать</a>
+    </div>
+  </header>
+  <main class="legal-content">
+    <h1>Политика обработки персональных данных</h1>
+    <p class="legal-updated">Редакция от 2 июня 2026 г.</p>
+
+    <section>
+      <h2>1. Общие положения</h2>
+      <p>
+        Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей
+        сайта {legalConfig.siteUrl} (далее — Сайт) в соответствии с Федеральным законом
+        от 27.07.2006 № 152-ФЗ «О персональных данных».
+      </p>
+      <p>
+        Оператор персональных данных: <strong>{legalConfig.operatorName}</strong>,
+        контакт: <a href={`mailto:${legalConfig.operatorEmail}`}>{legalConfig.operatorEmail}</a>,
+        Telegram: {legalConfig.operatorTelegram}.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Какие данные мы обрабатываем</h2>
+      <ul>
+        <li>имя (или псевдоним), указанные в форме заявки;</li>
+        <li>контакт в Telegram или номер телефона;</li>
+        <li>текст сообщения о проекте;</li>
+        <li>технические данные: IP-адрес, тип браузера, cookie (при использовании аналитики).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Цели обработки</h2>
+      <ul>
+        <li>ответ на заявку и переписка по проекту;</li>
+        <li>заключение и исполнение договора на оказание услуг;</li>
+        <li>улучшение работы Сайта (при подключении аналитики — только с вашего согласия на cookie).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Хранение и локализация</h2>
+      <p>
+        Данные хранятся не дольше, чем это нужно для целей обработки. Базы персональных данных
+        размещаются на серверах, расположенных на территории Российской Федерации.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Ваши права</h2>
+      <p>
+        Вы вправе запросить уточнение, блокирование или удаление данных, отозвав согласие —
+        направив запрос на <a href={`mailto:${legalConfig.operatorEmail}`}>{legalConfig.operatorEmail}</a>.
+        Жалоба — в <a href="https://rkn.gov.ru/" target="_blank" rel="noopener">Роскомнадзор</a>.
+      </p>
+    </section>
+
+    <p class="legal-back"><a href="/">← На главную</a></p>
+  </main>
+</BaseLayout>

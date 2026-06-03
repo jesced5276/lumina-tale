@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.netlify/
+.env
+.env.local
+.env.production
+.DS_Store
+Thumbs.db
+
+# Раскомментируйте, если видео не в Git:
+# public/videos/*.mp4

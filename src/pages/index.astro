@@ -1,0 +1,183 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legalConfig } from '../config/legal';
+---
+
+<BaseLayout>
+  <div class="bg-glow bg-glow--purple" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--blue" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--teal" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo">LUMINA TALE</a>
+      <nav class="nav-pill" id="navPill">
+        <a href="#work">Работы</a>
+        <a href="#about">О нас</a>
+        <a href="#packages">Тарифы</a>
+        <a href="#contact">Контакт</a>
+      </nav>
+      <a href="#contact" class="nav-search">Написать</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Мультфильмы уровня Pixar.<br />ИИ-видео под ключ.</h1>
+      <p class="hero-sub">
+        Истории с характером Disney/Pixar, липсинк и монтаж — команда, не один генератор.
+        Также делаем рекламу и ролики без мульт-стиля.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">Смотреть работы</a>
+        <a href="#contact" class="btn btn-outline">Получить смету</a>
+      </div>
+      <div class="hero-showreel" id="heroShowreel" aria-label="Showreel"></div>
+    </section>
+
+    <section class="portfolio" id="work">
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </section>
+
+    <section class="about glass-panel" id="about">
+      <div class="about-inner">
+        <h2>О студии</h2>
+        <p>
+          <strong>Lumina Tale</strong> — нейро-анимация с душой. Основной фокус: мультики Pixar/Disney.
+          Параллельно — любые ИИ-ролики под задачу. Липсинк настраиваю сам: фонемы, мимика,
+          тестовый кадр до финала. Работает команда, вы общаетесь со мной.
+        </p>
+      </div>
+    </section>
+
+    <section class="pricing" id="packages">
+      <h2 class="pricing-heading">Тарифы</h2>
+      <p class="pricing-lead">Пак 30 — выгода 10% к поштучной цене</p>
+      <div class="pricing-grid">
+        <article class="price-card price-card--purple">
+          <h3>Базовый тест</h3>
+          <p class="price-format">Reels / Shorts</p>
+          <p class="price-amount">3 500 <span>₽</span></p>
+          <p class="price-tagline">поштучно</p>
+          <ul>
+            <li>Вертикальный ролик 9:16 (до 60 сек)</li>
+            <li>Премиальная 3D-анимация (стиль Pixar)</li>
+            <li>Точный липсинк (синхронизация речи)</li>
+            <li>2 раунда бесплатных правок</li>
+          </ul>
+          <a href="#contact" class="btn btn-card" data-package="Базовый тест">Заказать ролик</a>
+        </article>
+        <article class="price-card price-card--blue price-card--featured">
+          <span class="package-badge">Хит</span>
+          <h3>Конвейер контента</h3>
+          <p class="price-format">Пак 30 · месяц контента</p>
+          <p class="price-amount">94 500 <span>₽</span></p>
+          <p class="price-tagline">3 150 ₽/ролик · выгода 10%</p>
+          <ul>
+            <li>30 роликов под ключ (по 1 в день)</li>
+            <li>Единый стиль и постоянные персонажи</li>
+            <li>Липсинк и базовый саунд-дизайн включены</li>
+            <li>Приоритет в работе и гарантия сроков</li>
+          </ul>
+          <a href="#contact" class="btn btn-card btn-card--light" data-package="Пак 30">Заказать пак</a>
+        </article>
+        <article class="price-card price-card--green">
+          <h3>Крупные форматы</h3>
+          <p class="price-format">Кастом / YouTube</p>
+          <p class="price-amount">—</p>
+          <p class="price-tagline">индивидуальный расчёт</p>
+          <ul>
+            <li>Горизонтальные мультфильмы (16:9)</li>
+            <li>Серийный контент и длинные сценарии</li>
+            <li>Микс форматов (реальная съёмка + 3D)</li>
+            <li>Персональная скидка на оптовые заказы</li>
+          </ul>
+          <a href="#contact" class="btn btn-card btn-card--outline" data-package="Кастом">Обсудить проект</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-panel glass-panel">
+        <h2>Контакт</h2>
+        <form class="lead-form" id="leadForm" novalidate>
+          <input type="text" id="name" placeholder="Имя" required autocomplete="name" />
+          <input type="text" id="contact_field" placeholder="Telegram @..." required />
+          <select id="package" name="package">
+            <option value="">Тариф</option>
+            <option value="Базовый тест">Базовый тест — 3 500 ₽</option>
+            <option value="Пак 30">Пак 30 — 94 500 ₽</option>
+            <option value="Кастом">Кастом / YouTube</option>
+          </select>
+          <textarea id="message" rows="3" placeholder="Задача, мульт или нет, сколько роликов..." required></textarea>
+          <label class="form-consent">
+            <input type="checkbox" id="consent" name="consent" required />
+            <span>
+              Согласен на обработку персональных данных по
+              <a href="/privacy" target="_blank" rel="noopener">Политике</a>
+              и принимаю
+              <a href="/terms" target="_blank" rel="noopener">Соглашение</a>
+            </span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block btn-submit">Отправить</button>
+          <p class="form-status" id="formStatus" hidden></p>
+        </form>
+        <a href="#" class="contact-tg" id="telegramQuick" target="_blank" rel="noopener">Telegram →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo">LUMINA TALE</span>
+        <p>Нейро-анимация · Pixar-стиль</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong>Студия</strong>
+          <a href="#about">О нас</a>
+          <a href="#packages">Тарифы</a>
+          <a href="#contact">Контакт</a>
+        </div>
+        <div>
+          <strong>Работы</strong>
+          <a href="#work">Портфолио</a>
+          <a href="#contact">Заказать</a>
+        </div>
+        <div>
+          <strong>Документы</strong>
+          <a href="/privacy">Политика ПДн</a>
+          <a href="/terms">Соглашение</a>
+        </div>
+      </div>
+      <div class="footer-social" id="footerSocial">
+        <a href="#" id="socialTg" aria-label="Telegram" target="_blank" rel="noopener">TG</a>
+        <a href="#" id="socialIg" aria-label="Instagram" hidden target="_blank" rel="noopener">IG</a>
+        <a href="#" id="socialYt" aria-label="YouTube" hidden target="_blank" rel="noopener">YT</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Lumina Tale · <span id="footerOperator">{legalConfig.operatorName}</span></p>
+  </footer>
+
+  <aside class="cookie-bar" id="cookieBar">
+    <p>
+      Используем cookie для работы сайта.
+      <a href="/privacy">Подробнее</a>
+    </p>
+    <button type="button" class="btn btn-primary btn-sm" id="cookieAccept">Принять</button>
+  </aside>
+
+  <dialog class="video-modal" id="videoModal">
+    <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Закрыть">×</button>
+    <div class="video-modal-inner" id="videoModalInner"></div>
+  </dialog>
+
+  <script>
+    import '../scripts/client';
+  </script>
+</BaseLayout>
